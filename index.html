@@ -111,7 +111,7 @@ img{display:block;}
 
 /* ── header ── */
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;}
-.brand{display:flex;align-items:center;gap:10px;min-width:0;}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:0 1 auto;}
 .brand-icon{
   width:38px;height:38px;flex:0 0 38px;border:2px solid var(--line);border-radius:10px;
   background:var(--paper);box-shadow:var(--shadow-sm);
@@ -119,7 +119,7 @@ img{display:block;}
 }
 h1{
   font-family:var(--font-pixel);font-weight:400;font-size:17px;line-height:1.15;margin:0;
-  letter-spacing:-.01em;white-space:nowrap;
+  letter-spacing:-.01em;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis;
 }
 @media (min-width:760px){ h1{font-size:22px;} .brand-icon{width:46px;height:46px;flex-basis:46px;font-size:24px;} }
 .brand-sub{
@@ -138,6 +138,27 @@ h1{
   .btn-prompt{width:100%;justify-content:center;}
 }
 .btn-prompt:active{transform:translate(2px,2px);box-shadow:none;}
+
+/* ── language switch (KO · EN · 中文) ── */
+.lang-switch{
+  display:inline-flex;align-items:stretch;flex:0 0 auto;margin-left:auto;
+  border:1.5px solid var(--line);border-radius:9px;overflow:hidden;
+  background:var(--paper);box-shadow:var(--shadow-sm);
+}
+.lang-switch button{
+  min-height:36px;min-width:34px;padding:0 8px;border:0;border-right:1.5px solid var(--line);
+  background:transparent;font-family:var(--font-pixel);font-size:10.5px;line-height:1;color:var(--ink);
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.lang-switch button:last-child{border-right:0;}
+.lang-switch button[aria-pressed="true"]{background:var(--navy);color:var(--navy-ink);}
+.lang-switch button:active{transform:translate(1px,1px);}
+@media (max-width:440px){
+  .brand{gap:8px;}
+  .brand-icon{width:32px;height:32px;flex-basis:32px;font-size:17px;}
+  h1{font-size:14px;}
+  .lang-switch button{min-width:30px;padding:0 5px;font-size:10px;}
+}
 
 /* ── navy ticket banner ── */
 .ticket{
@@ -457,52 +478,53 @@ h1{
     <div class="brand">
       <div class="brand-icon" aria-hidden="true">🚁</div>
       <div style="min-width:0">
-        <h1>🚁 콥터 SNS 아카이브</h1>
-        <p class="brand-sub">COPTER NUNTAPONG · SNS ARCHIVE</p>
+        <h1 data-i18n="h1">🚁 콥터 SNS 아카이브</h1>
+        <p class="brand-sub" data-i18n="siteSub">COPTER NUNTAPONG · SNS ARCHIVE</p>
       </div>
     </div>
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="언어" data-i18n-aria="langAria"><button type="button" data-lang="ko" aria-pressed="true" lang="ko">KO</button><button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button><button type="button" data-lang="zh" aria-pressed="false" lang="zh-CN">中文</button></div>
   </header>
 
-  <section class="ticket" aria-label="콥터 프로필">
+  <section class="ticket" aria-label="콥터 프로필" data-i18n-aria="profileAria">
     <div class="ticket-head">
       <div class="ticket-profile">
-        <img class="ticket-avatar" src="images/avatar.jpg" alt="콥터 프로필 사진">
+        <img class="ticket-avatar" src="images/avatar.jpg" alt="콥터 프로필 사진" data-i18n-alt="avatarAlt">
         <div class="ticket-info">
-          <div class="ticket-name">콥터<small>Copter · คอปเตอร์</small></div>
+          <div class="ticket-name" data-i18n-html="nameHtml">콥터<small>Copter · คอปเตอร์</small></div>
           <div class="ticket-sub">Nuntapong Wongsakulyong</div>
-          <div class="ticket-kicker" id="ticketDate" style="margin-top:2px;">태국 배우 · Tailai Entertainment</div>
+          <div class="ticket-kicker" id="ticketDate" style="margin-top:2px;" data-i18n="kicker">태국 배우 · Tailai Entertainment</div>
         </div>
       </div>
     </div>
     <dl class="profile-table">
-      <dt>본명</dt><dd>난타퐁 웡사쿨용 <span>(นันทพงศ์ วงศ์สกุลยง)</span></dd>
-      <dt>출생</dt><dd>1999.09.11 <span>(만 27세 · 태국)</span></dd>
-      <dt>신체</dt><dd>187cm</dd>
-      <dt>학력</dt><dd>실라빠콘대 고고학부 인류학 전공</dd>
-      <dt>출연작</dt><dd>Fool in Love <span>(2026·Yok)</span> · La Pluie <span>(2023·Lomfon)</span> · Oops! Bros! <span>(예능)</span></dd>
+      <dt data-i18n="pName">본명</dt><dd data-i18n-html="pNameV">난타퐁 웡사쿨용 <span>(นันทพงศ์ วงศ์สกุลยง)</span></dd>
+      <dt data-i18n="pBirth">출생</dt><dd data-i18n-html="pBirthV">1999.09.11 <span>(만 27세 · 태국)</span></dd>
+      <dt data-i18n="pBody">신체</dt><dd data-i18n="pBodyV">187cm</dd>
+      <dt data-i18n="pEdu">학력</dt><dd data-i18n="pEduV">실라빠콘대 고고학부 인류학 전공</dd>
+      <dt data-i18n="pWorks">출연작</dt><dd data-i18n-html="pWorksV">Fool in Love <span>(2026·Yok)</span> · La Pluie <span>(2023·Lomfon)</span> · Oops! Bros! <span>(예능)</span></dd>
     </dl>
   </section>
 
-  <nav class="accounts" id="accounts" aria-label="공식 계정 바로가기"><a class="acct s-ig" href="https://www.instagram.com/copterntp/" target="_blank" rel="noopener"><i></i><b>Instagram</b><span>@copterntp ↗</span></a><a class="acct s-tt" href="https://www.tiktok.com/@copterntp" target="_blank" rel="noopener"><i></i><b>TikTok</b><span>@copterntp ↗</span></a><a class="acct s-wb" href="https://weibo.com/u/4062134933" target="_blank" rel="noopener"><i></i><b>Weibo</b><span>@Copterntp ↗</span></a><a class="acct s-rn" href="https://www.rednote.com/user/profile/6acb8d3d0000000013022b0f" target="_blank" rel="noopener"><i></i><b>RedNote</b><span>Copterntp · 94512909068 ↗</span></a><a class="acct s-x" href="https://x.com/copterntp_" target="_blank" rel="noopener"><i></i><b>X (Twitter)</b><span>@copterntp_ ↗</span></a></nav>
+  <nav class="accounts" id="accounts" aria-label="공식 계정 바로가기" data-i18n-aria="accountsAria"><a class="acct s-ig" href="https://www.instagram.com/copterntp/" target="_blank" rel="noopener"><i></i><b>Instagram</b><span>@copterntp ↗</span></a><a class="acct s-tt" href="https://www.tiktok.com/@copterntp" target="_blank" rel="noopener"><i></i><b>TikTok</b><span>@copterntp ↗</span></a><a class="acct s-wb" href="https://weibo.com/u/4062134933" target="_blank" rel="noopener"><i></i><b>Weibo</b><span>@Copterntp ↗</span></a><a class="acct s-rn" href="https://www.rednote.com/user/profile/6acb8d3d0000000013022b0f" target="_blank" rel="noopener"><i></i><b>RedNote</b><span>Copterntp · 94512909068 ↗</span></a><a class="acct s-x" href="https://x.com/copterntp_" target="_blank" rel="noopener"><i></i><b>X (Twitter)</b><span>@copterntp_ ↗</span></a></nav>
 
-  <section class="filters" aria-label="필터">
-    <div class="tabs" id="platTabs" role="tablist" aria-label="플랫폼"></div>
+  <section class="filters" aria-label="필터" data-i18n-aria="filterAria">
+    <div class="tabs" id="platTabs" role="tablist" aria-label="플랫폼" data-i18n-aria="platformAria"></div>
     <div class="controls">
-      <div class="seg" id="typeSeg" role="group" aria-label="콘텐츠 종류">
-        <button type="button" data-type="all" aria-pressed="true">전체</button>
-        <button type="button" data-type="photo" aria-pressed="false">사진</button>
-        <button type="button" data-type="video" aria-pressed="false">영상·릴스</button>
+      <div class="seg" id="typeSeg" role="group" aria-label="콘텐츠 종류" data-i18n-aria="typeAria">
+        <button type="button" data-type="all" aria-pressed="true" data-i18n="typeAll">전체</button>
+        <button type="button" data-type="photo" aria-pressed="false" data-i18n="typePhoto">사진</button>
+        <button type="button" data-type="video" aria-pressed="false" data-i18n="typeVideo">영상·릴스</button>
       </div>
-      <div class="seg" id="sortSeg" role="group" aria-label="정렬">
-        <button type="button" data-sort="new" aria-pressed="true">최신순</button>
-        <button type="button" data-sort="old" aria-pressed="false">오래된순</button>
+      <div class="seg" id="sortSeg" role="group" aria-label="정렬" data-i18n-aria="sortAria">
+        <button type="button" data-sort="new" aria-pressed="true" data-i18n="sortNew">최신순</button>
+        <button type="button" data-sort="old" aria-pressed="false" data-i18n="sortOld">오래된순</button>
       </div>
-      <select class="month-select" id="monthSel" aria-label="월 선택"></select>
+      <select class="month-select" id="monthSel" aria-label="월 선택" data-i18n-aria="monthAria"></select>
       <span class="count-line" id="countLine"></span>
     </div>
   </section>
 
-  <main id="grid" class="grid" aria-label="썸네일 그리드"></main>
+  <main id="grid" class="grid" aria-label="썸네일 그리드" data-i18n-aria="gridAria"></main>
 
   <footer class="foot">
   </footer>
@@ -513,30 +535,30 @@ h1{
     <div class="sheet-grip"></div>
     <div class="sheet-top">
       <div class="sheet-badges" id="sheetBadges"></div>
-      <button type="button" class="sheet-close" id="sheetClose" aria-label="닫기">✕</button>
+      <button type="button" class="sheet-close" id="sheetClose" aria-label="닫기" data-i18n-aria="closeAria">✕</button>
     </div>
-    <h2 id="sheetHeading" class="sr-only">게시물 상세</h2>
+    <h2 id="sheetHeading" class="sr-only" data-i18n="sheetHeading">게시물 상세</h2>
     <div class="sheet-media">
       <div class="sheet-img" id="sheetImgWrap"><img id="sheetImg" alt=""></div>
-      <div class="sheet-carousel" id="sheetCarousel" hidden aria-roledescription="carousel" aria-label="게시물 사진 슬라이드">
+      <div class="sheet-carousel" id="sheetCarousel" hidden aria-roledescription="carousel" aria-label="게시물 사진 슬라이드" data-i18n-aria="carouselAria">
         <div class="car-track" id="sheetTrack" tabindex="0"></div>
-        <button type="button" class="car-arrow car-prev" id="sheetPrev" aria-label="이전 사진">‹</button>
-        <button type="button" class="car-arrow car-next" id="sheetNext" aria-label="다음 사진">›</button>
+        <button type="button" class="car-arrow car-prev" id="sheetPrev" aria-label="이전 사진" data-i18n-aria="prevAria">‹</button>
+        <button type="button" class="car-arrow car-next" id="sheetNext" aria-label="다음 사진" data-i18n-aria="nextAria">›</button>
         <span class="car-count" id="sheetCount" aria-live="polite">1 / 1</span>
       </div>
-      <div class="car-dots" id="sheetDots" hidden aria-label="슬라이드 선택"></div>
+      <div class="car-dots" id="sheetDots" hidden aria-label="슬라이드 선택" data-i18n-aria="dotsAria"></div>
     </div>
     <p class="sheet-date" id="sheetDate"></p>
     <div class="stats" id="sheetStats"></div>
     <div class="sec-row">
-      <div class="sec-label"><span class="sq"></span>원본 캡션</div>
-      <button type="button" class="btn-copy" id="sheetCopy">📋 복사</button>
+      <div class="sec-label"><span class="sq"></span><span data-i18n="origCaption">원본 캡션</span></div>
+      <button type="button" class="btn-copy" id="sheetCopy" data-i18n="copy">📋 복사</button>
     </div>
     <div class="cap-box" id="sheetCap"></div>
     <p class="sheet-note" id="sheetNote"></p>
     <div class="sheet-actions">
-      <a class="btn-open" data-item-open="ig_DhjwAYjgxRv" href="https://www.instagram.com/reel/DhjwAYjgxRv/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7724308033823673618" href="https://www.tiktok.com/@copterntp/video/7724308033823673618" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5381041801138444" href="https://m.weibo.cn/status/Ry0gA4Ma0" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Dhcz3yXEnlt" href="https://www.instagram.com/p/Dhcz3yXEnlt/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5380129334499810" href="https://m.weibo.cn/status/RxCwRiSBA" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DhVKSUVSxAo" href="https://www.instagram.com/reel/DhVKSUVSxAo/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5379107140928328" href="https://m.weibo.cn/status/RxbWa3Tv2" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7721580976903703815" href="https://www.tiktok.com/@copterntp/photo/7721580976903703815" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DhKUleLEgKo" href="https://www.instagram.com/p/DhKUleLEgKo/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7720949789948513588" href="https://www.tiktok.com/@copterntp/video/7720949789948513588" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5377862790024117" href="https://m.weibo.cn/status/RwFz906gZ" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5377415410614737" href="https://m.weibo.cn/status/RwtVz2zV7" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5377053136258654" href="https://m.weibo.cn/status/Rwkvfqga2" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7719127766301445384" href="https://www.tiktok.com/@copterntp/video/7719127766301445384" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5375367718373424" href="https://m.weibo.cn/status/RvCEPz8je" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Dg2E90kkvIB" href="https://www.instagram.com/p/Dg2E90kkvIB/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5374605380291977" href="https://m.weibo.cn/status/RviPg1dXj" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5373791678234865" href="https://m.weibo.cn/status/RuXEPyygp" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5373289862006342" href="https://m.weibo.cn/status/RuKBs8pWm" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5372904179241414" href="https://m.weibo.cn/status/RuAznCM74" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DghNimyknEa" href="https://www.instagram.com/p/DghNimyknEa/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5372190561146516" href="https://m.weibo.cn/status/Rui0o4Ogc" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5370892517115533" href="https://m.weibo.cn/status/RtKeLtR4F" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DgRUGQ7D_RD" href="https://www.instagram.com/p/DgRUGQ7D_RD/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DgRP8aBRnPF" href="https://www.instagram.com/reel/DgRP8aBRnPF/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DgIQQdlEU9c" href="https://www.instagram.com/reel/DgIQQdlEU9c/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Df9w0ItEmGW" href="https://www.instagram.com/p/Df9w0ItEmGW/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7709915612612480263" href="https://www.tiktok.com/@copterntp/video/7709915612612480263" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Df6-2cBkkKU" href="https://www.instagram.com/p/Df6-2cBkkKU/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Df6-jXhgm6i" href="https://www.instagram.com/reel/Df6-jXhgm6i/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Df4eeCEwKVj" href="https://www.instagram.com/reel/Df4eeCEwKVj/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Df4S-Abkug8" href="https://www.instagram.com/p/Df4S-Abkug8/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5366669816105657" href="https://m.weibo.cn/status/RrYnXpCml" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5366185584755477" href="https://m.weibo.cn/status/RrLMWjX7f" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DfzgJS5o96x" href="https://www.instagram.com/p/DfzgJS5o96x/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Dfzd38YmeAn" href="https://www.instagram.com/reel/Dfzd38YmeAn/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5365980580809678" href="https://m.weibo.cn/status/RrGsi3oDk" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5364096180683404" href="https://m.weibo.cn/status/RqTqW2RME" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7706388166374198529" href="https://www.tiktok.com/@copterntp/video/7706388166374198529" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5363412056146843" href="https://m.weibo.cn/status/RqBDvpN4D" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5363187333726896" href="https://m.weibo.cn/status/RqvN3fDxe" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5362393064674234" href="https://m.weibo.cn/status/Rqb7YjBYS" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DfZ4HF4Ep3N" href="https://www.instagram.com/p/DfZ4HF4Ep3N/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DfZt_SYCYqJ" href="https://www.instagram.com/reel/DfZt_SYCYqJ/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5361337867699118" href="https://m.weibo.cn/status/RpJG2wiTk" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7703160229457890568" href="https://www.tiktok.com/@copterntp/video/7703160229457890568" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5360518714099619" href="https://m.weibo.cn/status/RpomPhcuT" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="rn_0" href="https://www.rednote.com/explore/6ae5dae4000000001400ff39?xsec_token=AB3IN2LMztTXEFUek_Kl9EfRKn21jYUpRloJF9Iy9lo_c%3D&amp;xsec_source=pc_user" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DfKHIzhkhK1" href="https://www.instagram.com/p/DfKHIzhkhK1/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5359891319358581" href="https://m.weibo.cn/status/Rp82TDgAR" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DfHll7Cgjv2" href="https://www.instagram.com/reel/DfHll7Cgjv2/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DfE8TLISrhT" href="https://www.instagram.com/reel/DfE8TLISrhT/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5359008934529074" href="https://m.weibo.cn/status/RoL5Hj0dA" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_De_43w5SYNL" href="https://www.instagram.com/p/De_43w5SYNL/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="rn_1" href="https://www.rednote.com/explore/6ae09cd90000000019030957?xsec_token=ABmRvs2ORGB76DXLa3gTdcFcqca9YGuIQXB7WfWf77dgM%3D&amp;xsec_source=pc_user" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5358733559333796" href="https://m.weibo.cn/status/RoDVxDa96" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5358390751528631" href="https://m.weibo.cn/status/Rov0D6pFl" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5358038192227182" href="https://m.weibo.cn/status/RolPZ9loi" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_De66hyJEsk4" href="https://www.instagram.com/p/De66hyJEsk4/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_De630njo3rm" href="https://www.instagram.com/p/De630njo3rm/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Deziz4RSjSG" href="https://www.instagram.com/reel/Deziz4RSjSG/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7699403994694798610" href="https://www.tiktok.com/@copterntp/video/7699403994694798610" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="rn_2" href="https://www.rednote.com/explore/6ad9c5de00000000140103fe?xsec_token=AB6109FDQxlF8YCCjzkq015uSG-S8o4fQGIW1fgQ3fi2M%3D&amp;xsec_source=pc_user" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5356572144306117" href="https://m.weibo.cn/status/RnJHoi4dv" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5356237067652676" href="https://m.weibo.cn/status/RnAYWw6Og" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DeuJTTEEoM_" href="https://www.instagram.com/p/DeuJTTEEoM_/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7697631110703992072" href="https://www.tiktok.com/@copterntp/video/7697631110703992072" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DemOcifSEy2" href="https://www.instagram.com/reel/DemOcifSEy2/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7697531956002802952" href="https://www.tiktok.com/@copterntp/photo/7697531956002802952" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="rn_3" href="https://www.rednote.com/explore/6ad20435000000001401197a?xsec_token=ABXmsxN-NDGlNq4tQ9rcAjC611KPKT6e1O5C0oZnCZnUE%3D&amp;xsec_source=pc_user" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5354649332747150" href="https://m.weibo.cn/status/RmVG5bwES" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Deg6yceCMuK" href="https://www.instagram.com/reel/Deg6yceCMuK/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Deaz8oygHiP" href="https://www.instagram.com/reel/Deaz8oygHiP/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5353293458966436" href="https://m.weibo.cn/status/RmmpbBCzW" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="rn_4" href="https://www.rednote.com/explore/6accd0a9000000001a01e950?xsec_token=ABRTqHYI6Qad_Ne3j8hEQDKKTIiei6qFI23ifhDamEMA0%3D&amp;xsec_source=pc_user" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DeZNSsXEpSG" href="https://www.instagram.com/p/DeZNSsXEpSG/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5353241082595475" href="https://m.weibo.cn/status/Rml2IaTcv" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5352191612683256" href="https://m.weibo.cn/status/RlTK1bg2k" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DeCumm-yfnj" href="https://www.instagram.com/p/DeCumm-yfnj/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DeCucfzyIAP" href="https://www.instagram.com/p/DeCucfzyIAP/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DeCtRrPSV3n" href="https://www.instagram.com/p/DeCtRrPSV3n/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DeCBqCSEsEe" href="https://www.instagram.com/p/DeCBqCSEsEe/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Dd-_ov_o_IU" href="https://www.instagram.com/p/Dd-_ov_o_IU/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5348493096911993" href="https://m.weibo.cn/status/RklwFt07L" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5347176238547719" href="https://m.weibo.cn/status/RjNgHzREr" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DdsqLuViYc0" href="https://www.instagram.com/reel/DdsqLuViYc0/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DdoTaCHy-Vj" href="https://www.instagram.com/reel/DdoTaCHy-Vj/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5344255908253794" href="https://m.weibo.cn/status/RiziuyDbI" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DdY_mqXkl0k" href="https://www.instagram.com/p/DdY_mqXkl0k/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5343580509963649" href="https://m.weibo.cn/status/RihJ8FO01" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5343541890912793" href="https://m.weibo.cn/status/RigIR3Pst" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5342126493664918" href="https://m.weibo.cn/status/RhFTXfnpA" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5342030368866866" href="https://m.weibo.cn/status/RhDoUBcFY" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DdJMfiCyGPM" href="https://www.instagram.com/reel/DdJMfiCyGPM/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7684222085576805640" href="https://www.tiktok.com/@copterntp/video/7684222085576805640" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5341781298250792" href="https://m.weibo.cn/status/RhwVbyCpi" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DdGl7o_ycdG" href="https://www.instagram.com/reel/DdGl7o_ycdG/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7683847206670961927" href="https://www.tiktok.com/@copterntp/video/7683847206670961927" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Dc81TVwS368" href="https://www.instagram.com/p/Dc81TVwS368/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5339450343427048" href="https://m.weibo.cn/status/RgyhAenwY" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DcxwcExkos6" href="https://www.instagram.com/p/DcxwcExkos6/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7677183693055708434" href="https://www.tiktok.com/@copterntp/video/7677183693055708434" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DcVHI1NRVp6" href="https://www.instagram.com/reel/DcVHI1NRVp6/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DcQvHQbkjs8" href="https://www.instagram.com/p/DcQvHQbkjs8/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DcJMZNPkize" href="https://www.instagram.com/reel/DcJMZNPkize/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DbxSmb2kmaR" href="https://www.instagram.com/p/DbxSmb2kmaR/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DaVHgBwEl3h" href="https://www.instagram.com/p/DaVHgBwEl3h/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DaNEnKOTbRr" href="https://www.instagram.com/reel/DaNEnKOTbRr/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DaHtLItkj1F" href="https://www.instagram.com/p/DaHtLItkj1F/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DaCZQq2CmQU" href="https://www.instagram.com/p/DaCZQq2CmQU/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DaCSYlsjNjg" href="https://www.instagram.com/p/DaCSYlsjNjg/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DLQAD82vuKX" href="https://www.instagram.com/p/DLQAD82vuKX/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DIq4zFfyMUy" href="https://www.instagram.com/p/DIq4zFfyMUy/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DChIbcOy9gC" href="https://www.instagram.com/p/DChIbcOy9gC/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DATKFXNyIxz" href="https://www.instagram.com/p/DATKFXNyIxz/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_C8W1Qp_vLEi" href="https://www.instagram.com/p/C8W1Qp_vLEi/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_C5lSATKPTSS" href="https://www.instagram.com/p/C5lSATKPTSS/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_C3-L9bwvopF" href="https://www.instagram.com/p/C3-L9bwvopF/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_C3U8xwbvM6F" href="https://www.instagram.com/p/C3U8xwbvM6F/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_C2FC6tWPgVH" href="https://www.instagram.com/p/C2FC6tWPgVH/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_C1jxNHuvKHc" href="https://www.instagram.com/p/C1jxNHuvKHc/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_C04LL7UPhmD" href="https://www.instagram.com/p/C04LL7UPhmD/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_C0v4Omwvqv0" href="https://www.instagram.com/p/C0v4Omwvqv0/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CzqrhVvP6P6" href="https://www.instagram.com/p/CzqrhVvP6P6/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CyLHzhrvAwA" href="https://www.instagram.com/p/CyLHzhrvAwA/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Cxcu-povJMG" href="https://www.instagram.com/p/Cxcu-povJMG/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CvhWpvjvGL6" href="https://www.instagram.com/p/CvhWpvjvGL6/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CvKXHBKPcao" href="https://www.instagram.com/p/CvKXHBKPcao/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Cu4NQ3mvRkk" href="https://www.instagram.com/p/Cu4NQ3mvRkk/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Cug-0xdvUiQ" href="https://www.instagram.com/p/Cug-0xdvUiQ/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7250403057010281733" href="https://www.tiktok.com/@copterntp/video/7250403057010281733" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CuG9F1XPPB3" href="https://www.instagram.com/p/CuG9F1XPPB3/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CuBW7IYvnjL" href="https://www.instagram.com/p/CuBW7IYvnjL/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Ct386R8PuXZ" href="https://www.instagram.com/p/Ct386R8PuXZ/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CtjSYjRPAxJ" href="https://www.instagram.com/p/CtjSYjRPAxJ/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Ctb5bO3vJ82" href="https://www.instagram.com/p/Ctb5bO3vJ82/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CtYtALzvMA6" href="https://www.instagram.com/p/CtYtALzvMA6/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CtWWW02PNay" href="https://www.instagram.com/p/CtWWW02PNay/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CtGzlAePDoS" href="https://www.instagram.com/p/CtGzlAePDoS/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CsyTtNmP2XD" href="https://www.instagram.com/p/CsyTtNmP2XD/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CsvsZNQP_PC" href="https://www.instagram.com/p/CsvsZNQP_PC/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Csf5KBIvIy3" href="https://www.instagram.com/p/Csf5KBIvIy3/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CsWSsuUviS1" href="https://www.instagram.com/p/CsWSsuUviS1/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7232578484688784646" href="https://www.tiktok.com/@copterntp/video/7232578484688784646" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CsGev5evLUy" href="https://www.instagram.com/p/CsGev5evLUy/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Cr8XQndPLk2" href="https://www.instagram.com/p/Cr8XQndPLk2/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CrxstBJPOps" href="https://www.instagram.com/p/CrxstBJPOps/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CrvEOt9PTt8" href="https://www.instagram.com/p/CrvEOt9PTt8/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CqaX2dEpGvq" href="https://www.instagram.com/p/CqaX2dEpGvq/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CpxH_2HP0D6" href="https://www.instagram.com/p/CpxH_2HP0D6/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CoeaoJov5HF" href="https://www.instagram.com/p/CoeaoJov5HF/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CoEv305PQ0M" href="https://www.instagram.com/p/CoEv305PQ0M/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CmBQ067v7f5" href="https://www.instagram.com/p/CmBQ067v7f5/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Cln9TV3v-Yy" href="https://www.instagram.com/p/Cln9TV3v-Yy/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Clir_93vWpZ" href="https://www.instagram.com/p/Clir_93vWpZ/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_ClipOuePZ87" href="https://www.instagram.com/p/ClipOuePZ87/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Cld10pQPNJ3" href="https://www.instagram.com/p/Cld10pQPNJ3/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Cbzr5uCPCP9" href="https://www.instagram.com/p/Cbzr5uCPCP9/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Ca6uR3yvhhz" href="https://www.instagram.com/p/Ca6uR3yvhhz/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CRqnL5fouhe" href="https://www.instagram.com/p/CRqnL5fouhe/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CO0FiNPHAHw" href="https://www.instagram.com/p/CO0FiNPHAHw/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_B4HlHKxnJKv" href="https://www.instagram.com/p/B4HlHKxnJKv/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_B4FekicB8ih" href="https://www.instagram.com/p/B4FekicB8ih/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_B4ATmUBhJg3" href="https://www.instagram.com/p/B4ATmUBhJg3/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_B0_GWG9BJL0" href="https://www.instagram.com/p/B0_GWG9BJL0/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_B0TeBMkBJkP" href="https://www.instagram.com/p/B0TeBMkBJkP/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_B0RE7RBhw6r" href="https://www.instagram.com/p/B0RE7RBhw6r/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Bz8n1VVBwP1" href="https://www.instagram.com/p/Bz8n1VVBwP1/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Bus0Q7_hejU" href="https://www.instagram.com/p/Bus0Q7_hejU/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_BuodZauhCbz" href="https://www.instagram.com/p/BuodZauhCbz/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Bt1V4y2BN8C" href="https://www.instagram.com/p/Bt1V4y2BN8C/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Bsxiy9shCqc" href="https://www.instagram.com/p/Bsxiy9shCqc/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_BrPA-HMBGAG" href="https://www.instagram.com/p/BrPA-HMBGAG/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_BrN1TsphJ3s" href="https://www.instagram.com/p/BrN1TsphJ3s/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Bq95qOMhfdx" href="https://www.instagram.com/p/Bq95qOMhfdx/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_BqmG-YPBkjg" href="https://www.instagram.com/p/BqmG-YPBkjg/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_BqXNzy3B9mo" href="https://www.instagram.com/p/BqXNzy3B9mo/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_BpKBVYnBY3A" href="https://www.instagram.com/p/BpKBVYnBY3A/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_BgYsBxTncA4" href="https://www.instagram.com/p/BgYsBxTncA4/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_BdF_3k4l3jM" href="https://www.instagram.com/p/BdF_3k4l3jM/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_BZ6DHXjFF8c" href="https://www.instagram.com/p/BZ6DHXjFF8c/" target="_blank" rel="noopener" hidden>원본 게시물 열기 ↗</a>
-      <button type="button" class="btn-save" id="sheetSave" aria-pressed="false">♡ 저장</button>
+      <a class="btn-open" data-item-open="ig_DhjwAYjgxRv" href="https://www.instagram.com/reel/DhjwAYjgxRv/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7724308033823673618" href="https://www.tiktok.com/@copterntp/video/7724308033823673618" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5381041801138444" href="https://m.weibo.cn/status/Ry0gA4Ma0" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Dhcz3yXEnlt" href="https://www.instagram.com/p/Dhcz3yXEnlt/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5380129334499810" href="https://m.weibo.cn/status/RxCwRiSBA" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DhVKSUVSxAo" href="https://www.instagram.com/reel/DhVKSUVSxAo/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5379107140928328" href="https://m.weibo.cn/status/RxbWa3Tv2" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7721580976903703815" href="https://www.tiktok.com/@copterntp/photo/7721580976903703815" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DhKUleLEgKo" href="https://www.instagram.com/p/DhKUleLEgKo/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7720949789948513588" href="https://www.tiktok.com/@copterntp/video/7720949789948513588" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5377862790024117" href="https://m.weibo.cn/status/RwFz906gZ" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5377415410614737" href="https://m.weibo.cn/status/RwtVz2zV7" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5377053136258654" href="https://m.weibo.cn/status/Rwkvfqga2" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7719127766301445384" href="https://www.tiktok.com/@copterntp/video/7719127766301445384" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5375367718373424" href="https://m.weibo.cn/status/RvCEPz8je" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Dg2E90kkvIB" href="https://www.instagram.com/p/Dg2E90kkvIB/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5374605380291977" href="https://m.weibo.cn/status/RviPg1dXj" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5373791678234865" href="https://m.weibo.cn/status/RuXEPyygp" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5373289862006342" href="https://m.weibo.cn/status/RuKBs8pWm" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5372904179241414" href="https://m.weibo.cn/status/RuAznCM74" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DghNimyknEa" href="https://www.instagram.com/p/DghNimyknEa/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5372190561146516" href="https://m.weibo.cn/status/Rui0o4Ogc" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5370892517115533" href="https://m.weibo.cn/status/RtKeLtR4F" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DgRUGQ7D_RD" href="https://www.instagram.com/p/DgRUGQ7D_RD/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DgRP8aBRnPF" href="https://www.instagram.com/reel/DgRP8aBRnPF/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DgIQQdlEU9c" href="https://www.instagram.com/reel/DgIQQdlEU9c/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Df9w0ItEmGW" href="https://www.instagram.com/p/Df9w0ItEmGW/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7709915612612480263" href="https://www.tiktok.com/@copterntp/video/7709915612612480263" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Df6-2cBkkKU" href="https://www.instagram.com/p/Df6-2cBkkKU/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Df6-jXhgm6i" href="https://www.instagram.com/reel/Df6-jXhgm6i/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Df4eeCEwKVj" href="https://www.instagram.com/reel/Df4eeCEwKVj/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Df4S-Abkug8" href="https://www.instagram.com/p/Df4S-Abkug8/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5366669816105657" href="https://m.weibo.cn/status/RrYnXpCml" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5366185584755477" href="https://m.weibo.cn/status/RrLMWjX7f" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DfzgJS5o96x" href="https://www.instagram.com/p/DfzgJS5o96x/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Dfzd38YmeAn" href="https://www.instagram.com/reel/Dfzd38YmeAn/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5365980580809678" href="https://m.weibo.cn/status/RrGsi3oDk" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5364096180683404" href="https://m.weibo.cn/status/RqTqW2RME" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7706388166374198529" href="https://www.tiktok.com/@copterntp/video/7706388166374198529" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5363412056146843" href="https://m.weibo.cn/status/RqBDvpN4D" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5363187333726896" href="https://m.weibo.cn/status/RqvN3fDxe" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5362393064674234" href="https://m.weibo.cn/status/Rqb7YjBYS" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DfZ4HF4Ep3N" href="https://www.instagram.com/p/DfZ4HF4Ep3N/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DfZt_SYCYqJ" href="https://www.instagram.com/reel/DfZt_SYCYqJ/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5361337867699118" href="https://m.weibo.cn/status/RpJG2wiTk" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7703160229457890568" href="https://www.tiktok.com/@copterntp/video/7703160229457890568" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5360518714099619" href="https://m.weibo.cn/status/RpomPhcuT" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="rn_0" href="https://www.rednote.com/explore/6ae5dae4000000001400ff39?xsec_token=AB3IN2LMztTXEFUek_Kl9EfRKn21jYUpRloJF9Iy9lo_c%3D&amp;xsec_source=pc_user" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DfKHIzhkhK1" href="https://www.instagram.com/p/DfKHIzhkhK1/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5359891319358581" href="https://m.weibo.cn/status/Rp82TDgAR" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DfHll7Cgjv2" href="https://www.instagram.com/reel/DfHll7Cgjv2/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DfE8TLISrhT" href="https://www.instagram.com/reel/DfE8TLISrhT/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5359008934529074" href="https://m.weibo.cn/status/RoL5Hj0dA" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_De_43w5SYNL" href="https://www.instagram.com/p/De_43w5SYNL/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="rn_1" href="https://www.rednote.com/explore/6ae09cd90000000019030957?xsec_token=ABmRvs2ORGB76DXLa3gTdcFcqca9YGuIQXB7WfWf77dgM%3D&amp;xsec_source=pc_user" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5358733559333796" href="https://m.weibo.cn/status/RoDVxDa96" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5358390751528631" href="https://m.weibo.cn/status/Rov0D6pFl" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5358038192227182" href="https://m.weibo.cn/status/RolPZ9loi" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_De66hyJEsk4" href="https://www.instagram.com/p/De66hyJEsk4/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_De630njo3rm" href="https://www.instagram.com/p/De630njo3rm/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Deziz4RSjSG" href="https://www.instagram.com/reel/Deziz4RSjSG/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7699403994694798610" href="https://www.tiktok.com/@copterntp/video/7699403994694798610" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="rn_2" href="https://www.rednote.com/explore/6ad9c5de00000000140103fe?xsec_token=AB6109FDQxlF8YCCjzkq015uSG-S8o4fQGIW1fgQ3fi2M%3D&amp;xsec_source=pc_user" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5356572144306117" href="https://m.weibo.cn/status/RnJHoi4dv" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5356237067652676" href="https://m.weibo.cn/status/RnAYWw6Og" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DeuJTTEEoM_" href="https://www.instagram.com/p/DeuJTTEEoM_/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7697631110703992072" href="https://www.tiktok.com/@copterntp/video/7697631110703992072" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DemOcifSEy2" href="https://www.instagram.com/reel/DemOcifSEy2/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7697531956002802952" href="https://www.tiktok.com/@copterntp/photo/7697531956002802952" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="rn_3" href="https://www.rednote.com/explore/6ad20435000000001401197a?xsec_token=ABXmsxN-NDGlNq4tQ9rcAjC611KPKT6e1O5C0oZnCZnUE%3D&amp;xsec_source=pc_user" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5354649332747150" href="https://m.weibo.cn/status/RmVG5bwES" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Deg6yceCMuK" href="https://www.instagram.com/reel/Deg6yceCMuK/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Deaz8oygHiP" href="https://www.instagram.com/reel/Deaz8oygHiP/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5353293458966436" href="https://m.weibo.cn/status/RmmpbBCzW" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="rn_4" href="https://www.rednote.com/explore/6accd0a9000000001a01e950?xsec_token=ABRTqHYI6Qad_Ne3j8hEQDKKTIiei6qFI23ifhDamEMA0%3D&amp;xsec_source=pc_user" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DeZNSsXEpSG" href="https://www.instagram.com/p/DeZNSsXEpSG/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5353241082595475" href="https://m.weibo.cn/status/Rml2IaTcv" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5352191612683256" href="https://m.weibo.cn/status/RlTK1bg2k" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DeCumm-yfnj" href="https://www.instagram.com/p/DeCumm-yfnj/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DeCucfzyIAP" href="https://www.instagram.com/p/DeCucfzyIAP/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DeCtRrPSV3n" href="https://www.instagram.com/p/DeCtRrPSV3n/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DeCBqCSEsEe" href="https://www.instagram.com/p/DeCBqCSEsEe/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Dd-_ov_o_IU" href="https://www.instagram.com/p/Dd-_ov_o_IU/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5348493096911993" href="https://m.weibo.cn/status/RklwFt07L" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5347176238547719" href="https://m.weibo.cn/status/RjNgHzREr" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DdsqLuViYc0" href="https://www.instagram.com/reel/DdsqLuViYc0/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DdoTaCHy-Vj" href="https://www.instagram.com/reel/DdoTaCHy-Vj/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5344255908253794" href="https://m.weibo.cn/status/RiziuyDbI" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DdY_mqXkl0k" href="https://www.instagram.com/p/DdY_mqXkl0k/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5343580509963649" href="https://m.weibo.cn/status/RihJ8FO01" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5343541890912793" href="https://m.weibo.cn/status/RigIR3Pst" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5342126493664918" href="https://m.weibo.cn/status/RhFTXfnpA" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5342030368866866" href="https://m.weibo.cn/status/RhDoUBcFY" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DdJMfiCyGPM" href="https://www.instagram.com/reel/DdJMfiCyGPM/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7684222085576805640" href="https://www.tiktok.com/@copterntp/video/7684222085576805640" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5341781298250792" href="https://m.weibo.cn/status/RhwVbyCpi" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DdGl7o_ycdG" href="https://www.instagram.com/reel/DdGl7o_ycdG/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7683847206670961927" href="https://www.tiktok.com/@copterntp/video/7683847206670961927" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Dc81TVwS368" href="https://www.instagram.com/p/Dc81TVwS368/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="wb_5339450343427048" href="https://m.weibo.cn/status/RgyhAenwY" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DcxwcExkos6" href="https://www.instagram.com/p/DcxwcExkos6/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7677183693055708434" href="https://www.tiktok.com/@copterntp/video/7677183693055708434" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DcVHI1NRVp6" href="https://www.instagram.com/reel/DcVHI1NRVp6/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DcQvHQbkjs8" href="https://www.instagram.com/p/DcQvHQbkjs8/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DcJMZNPkize" href="https://www.instagram.com/reel/DcJMZNPkize/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DbxSmb2kmaR" href="https://www.instagram.com/p/DbxSmb2kmaR/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DaVHgBwEl3h" href="https://www.instagram.com/p/DaVHgBwEl3h/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DaNEnKOTbRr" href="https://www.instagram.com/reel/DaNEnKOTbRr/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DaHtLItkj1F" href="https://www.instagram.com/p/DaHtLItkj1F/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DaCZQq2CmQU" href="https://www.instagram.com/p/DaCZQq2CmQU/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DaCSYlsjNjg" href="https://www.instagram.com/p/DaCSYlsjNjg/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DLQAD82vuKX" href="https://www.instagram.com/p/DLQAD82vuKX/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DIq4zFfyMUy" href="https://www.instagram.com/p/DIq4zFfyMUy/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DChIbcOy9gC" href="https://www.instagram.com/p/DChIbcOy9gC/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_DATKFXNyIxz" href="https://www.instagram.com/p/DATKFXNyIxz/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_C8W1Qp_vLEi" href="https://www.instagram.com/p/C8W1Qp_vLEi/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_C5lSATKPTSS" href="https://www.instagram.com/p/C5lSATKPTSS/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_C3-L9bwvopF" href="https://www.instagram.com/p/C3-L9bwvopF/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_C3U8xwbvM6F" href="https://www.instagram.com/p/C3U8xwbvM6F/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_C2FC6tWPgVH" href="https://www.instagram.com/p/C2FC6tWPgVH/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_C1jxNHuvKHc" href="https://www.instagram.com/p/C1jxNHuvKHc/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_C04LL7UPhmD" href="https://www.instagram.com/p/C04LL7UPhmD/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_C0v4Omwvqv0" href="https://www.instagram.com/p/C0v4Omwvqv0/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CzqrhVvP6P6" href="https://www.instagram.com/p/CzqrhVvP6P6/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CyLHzhrvAwA" href="https://www.instagram.com/p/CyLHzhrvAwA/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Cxcu-povJMG" href="https://www.instagram.com/p/Cxcu-povJMG/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CvhWpvjvGL6" href="https://www.instagram.com/p/CvhWpvjvGL6/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CvKXHBKPcao" href="https://www.instagram.com/p/CvKXHBKPcao/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Cu4NQ3mvRkk" href="https://www.instagram.com/p/Cu4NQ3mvRkk/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Cug-0xdvUiQ" href="https://www.instagram.com/p/Cug-0xdvUiQ/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7250403057010281733" href="https://www.tiktok.com/@copterntp/video/7250403057010281733" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CuG9F1XPPB3" href="https://www.instagram.com/p/CuG9F1XPPB3/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CuBW7IYvnjL" href="https://www.instagram.com/p/CuBW7IYvnjL/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Ct386R8PuXZ" href="https://www.instagram.com/p/Ct386R8PuXZ/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CtjSYjRPAxJ" href="https://www.instagram.com/p/CtjSYjRPAxJ/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Ctb5bO3vJ82" href="https://www.instagram.com/p/Ctb5bO3vJ82/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CtYtALzvMA6" href="https://www.instagram.com/p/CtYtALzvMA6/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CtWWW02PNay" href="https://www.instagram.com/p/CtWWW02PNay/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CtGzlAePDoS" href="https://www.instagram.com/p/CtGzlAePDoS/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CsyTtNmP2XD" href="https://www.instagram.com/p/CsyTtNmP2XD/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CsvsZNQP_PC" href="https://www.instagram.com/p/CsvsZNQP_PC/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Csf5KBIvIy3" href="https://www.instagram.com/p/Csf5KBIvIy3/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CsWSsuUviS1" href="https://www.instagram.com/p/CsWSsuUviS1/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="tt_7232578484688784646" href="https://www.tiktok.com/@copterntp/video/7232578484688784646" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CsGev5evLUy" href="https://www.instagram.com/p/CsGev5evLUy/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Cr8XQndPLk2" href="https://www.instagram.com/p/Cr8XQndPLk2/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CrxstBJPOps" href="https://www.instagram.com/p/CrxstBJPOps/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CrvEOt9PTt8" href="https://www.instagram.com/p/CrvEOt9PTt8/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CqaX2dEpGvq" href="https://www.instagram.com/p/CqaX2dEpGvq/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CpxH_2HP0D6" href="https://www.instagram.com/p/CpxH_2HP0D6/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CoeaoJov5HF" href="https://www.instagram.com/p/CoeaoJov5HF/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CoEv305PQ0M" href="https://www.instagram.com/p/CoEv305PQ0M/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CmBQ067v7f5" href="https://www.instagram.com/p/CmBQ067v7f5/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Cln9TV3v-Yy" href="https://www.instagram.com/p/Cln9TV3v-Yy/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Clir_93vWpZ" href="https://www.instagram.com/p/Clir_93vWpZ/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_ClipOuePZ87" href="https://www.instagram.com/p/ClipOuePZ87/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Cld10pQPNJ3" href="https://www.instagram.com/p/Cld10pQPNJ3/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Cbzr5uCPCP9" href="https://www.instagram.com/p/Cbzr5uCPCP9/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Ca6uR3yvhhz" href="https://www.instagram.com/p/Ca6uR3yvhhz/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CRqnL5fouhe" href="https://www.instagram.com/p/CRqnL5fouhe/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_CO0FiNPHAHw" href="https://www.instagram.com/p/CO0FiNPHAHw/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_B4HlHKxnJKv" href="https://www.instagram.com/p/B4HlHKxnJKv/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_B4FekicB8ih" href="https://www.instagram.com/p/B4FekicB8ih/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_B4ATmUBhJg3" href="https://www.instagram.com/p/B4ATmUBhJg3/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_B0_GWG9BJL0" href="https://www.instagram.com/p/B0_GWG9BJL0/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_B0TeBMkBJkP" href="https://www.instagram.com/p/B0TeBMkBJkP/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_B0RE7RBhw6r" href="https://www.instagram.com/p/B0RE7RBhw6r/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Bz8n1VVBwP1" href="https://www.instagram.com/p/Bz8n1VVBwP1/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Bus0Q7_hejU" href="https://www.instagram.com/p/Bus0Q7_hejU/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_BuodZauhCbz" href="https://www.instagram.com/p/BuodZauhCbz/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Bt1V4y2BN8C" href="https://www.instagram.com/p/Bt1V4y2BN8C/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Bsxiy9shCqc" href="https://www.instagram.com/p/Bsxiy9shCqc/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_BrPA-HMBGAG" href="https://www.instagram.com/p/BrPA-HMBGAG/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_BrN1TsphJ3s" href="https://www.instagram.com/p/BrN1TsphJ3s/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_Bq95qOMhfdx" href="https://www.instagram.com/p/Bq95qOMhfdx/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_BqmG-YPBkjg" href="https://www.instagram.com/p/BqmG-YPBkjg/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_BqXNzy3B9mo" href="https://www.instagram.com/p/BqXNzy3B9mo/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_BpKBVYnBY3A" href="https://www.instagram.com/p/BpKBVYnBY3A/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_BgYsBxTncA4" href="https://www.instagram.com/p/BgYsBxTncA4/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_BdF_3k4l3jM" href="https://www.instagram.com/p/BdF_3k4l3jM/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a><a class="btn-open" data-item-open="ig_BZ6DHXjFF8c" href="https://www.instagram.com/p/BZ6DHXjFF8c/" target="_blank" rel="noopener" hidden data-open-kind="post">원본 게시물 열기 ↗</a>
+      <button type="button" class="btn-save" id="sheetSave" aria-pressed="false" data-i18n="save">♡ 저장</button>
     </div>
   </div>
 </div>
@@ -548,6 +570,140 @@ h1{
   const ITEMS = DATA.items;
   const ACCOUNTS = DATA.accounts;
   const STATUS = DATA.status;
+
+  // ── i18n: KO (default) · EN · 中文 ──
+  const LANG_KEY = 'copter_archive_lang';
+  const LANGS = ['ko','en','zh'];
+  const I18N = {
+    ko: {
+      htmlLang:'ko', locale:'ko-KR',
+      docTitle:'콥터 SNS 아카이브',
+      h1:'🚁 콥터 SNS 아카이브',
+      siteSub:'COPTER NUNTAPONG · SNS ARCHIVE',
+      langAria:'언어',
+      profileAria:'콥터 프로필',
+      avatarAlt:'콥터 프로필 사진',
+      nameHtml:'콥터<small>Copter · คอปเตอร์</small>',
+      kicker:'태국 배우 · Tailai Entertainment',
+      pName:'본명', pNameV:'난타퐁 웡사쿨용 <span>(นันทพงศ์ วงศ์สกุลยง)</span>',
+      pBirth:'출생', pBirthV:'1999.09.11 <span>(만 27세 · 태국)</span>',
+      pBody:'신체', pBodyV:'187cm',
+      pEdu:'학력', pEduV:'실라빠콘대 고고학부 인류학 전공',
+      pWorks:'출연작', pWorksV:'Fool in Love <span>(2026·Yok)</span> · La Pluie <span>(2023·Lomfon)</span> · Oops! Bros! <span>(예능)</span>',
+      accountsAria:'공식 계정 바로가기',
+      filterAria:'필터', platformAria:'플랫폼',
+      tabAll:'전체', tabSaved:'♡ 저장함',
+      typeAria:'콘텐츠 종류', typeAll:'전체', typePhoto:'사진', typeVideo:'영상·릴스',
+      sortAria:'정렬', sortNew:'최신순', sortOld:'오래된순',
+      monthAria:'월 선택', monthAll:'모든 달', monthFmt:function(y,m){ return y + '년 ' + m + '월'; },
+      gridAria:'썸네일 그리드',
+      headPrompt:'🔄 최신 업데이트',
+      footPrompt:'🔄 새 게시물 업데이트 요청',
+      closeAria:'닫기', sheetHeading:'게시물 상세',
+      carouselAria:'게시물 사진 슬라이드', prevAria:'이전 사진', nextAria:'다음 사진', dotsAria:'슬라이드 선택',
+      origCaption:'원본 캡션', copy:'📋 복사', copied:'✅ 복사됨!', copiedFallback:'전체선택됨 · 복사',
+      openPost:'원본 게시물 열기 ↗', openProfile:'프로필에서 찾기 ↗',
+      save:'♡ 저장', saved:'♥ 저장됨',
+      emptySavedTitle:'♡ 저장함이 비어 있어요', emptySavedBody:'마음에 드는 썸네일을 눌러 상세 화면에서 ♡ 저장을 눌러 보세요!',
+      emptyFilterTitle:'조건에 맞는 게시물이 없어요', emptyFilterBody:'필터를 바꿔 보세요.',
+      noCaptionCard:'(캡션 없음)', noCaptionSheet:'(캡션이 없는 게시물입니다)',
+      statPlays:'재생', statLikes:'좋아요', statComments:'댓글', statShares:'공유', statSaves:'저장', statReposts:'재게시',
+      kindCarousel:function(n){ return '사진 ' + n + '장'; }, kindPhoto:'사진 1장', kindText:'텍스트', kindReel:'릴스', kindVideo:'영상', kindPost:'게시물',
+      kindCarouselShort:function(n){ return n + '장'; }, kindPhotoShort:'1장', kindTextShort:'글', kindReelShort:'릴스', kindVideoShort:'영상',
+      countFmt:function(a,b){ return a + ' / ' + b + '개'; },
+      slideBadgeVideo:'▶ 영상', slideDotAria:function(i){ return (i + 1) + '번째 슬라이드'; },
+      dow:['일','월','화','수','목','금','토'],
+      weiboNote:'※ 비로그인 상태에서 공개된 원문 앞부분입니다. 더 보기는 웨이보 로그인이 필요해요.'
+    },
+    en: {
+      htmlLang:'en', locale:'en-US',
+      docTitle:'Copter SNS Archive',
+      h1:'🚁 Copter SNS Archive',
+      siteSub:'COPTER NUNTAPONG · SNS ARCHIVE',
+      langAria:'Language',
+      profileAria:'Copter profile',
+      avatarAlt:'Copter profile photo',
+      nameHtml:'Copter<small>คอปเตอร์</small>',
+      kicker:'Thai actor · Tailai Entertainment',
+      pName:'Full name', pNameV:'Nuntapong Wongsakulyong <span>(นันทพงศ์ วงศ์สกุลยง)</span>',
+      pBirth:'Born', pBirthV:'1999.09.11 <span>(age 27 · Thailand)</span>',
+      pBody:'Height', pBodyV:'187cm',
+      pEdu:'Education', pEduV:'Anthropology major, Faculty of Archaeology, Silpakorn University',
+      pWorks:'Works', pWorksV:'Fool in Love <span>(2026·Yok)</span> · La Pluie <span>(2023·Lomfon)</span> · Oops! Bros! <span>(variety show)</span>',
+      accountsAria:'Official accounts',
+      filterAria:'Filters', platformAria:'Platform',
+      tabAll:'All', tabSaved:'♡ Saved',
+      typeAria:'Content type', typeAll:'All', typePhoto:'Photos', typeVideo:'Videos · Reels',
+      sortAria:'Sort', sortNew:'Newest', sortOld:'Oldest',
+      monthAria:'Select month', monthAll:'All months', monthFmt:function(y,m){ return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1] + ' ' + y; },
+      gridAria:'Thumbnail grid',
+      headPrompt:'🔄 Latest Update',
+      footPrompt:'🔄 Request Update',
+      closeAria:'Close', sheetHeading:'Post details',
+      carouselAria:'Post photo slides', prevAria:'Previous photo', nextAria:'Next photo', dotsAria:'Choose slide',
+      origCaption:'Original caption', copy:'📋 Copy', copied:'✅ Copied!', copiedFallback:'Selected · Copy',
+      openPost:'Open original post ↗', openProfile:'Find on profile ↗',
+      save:'♡ Save', saved:'♥ Saved',
+      emptySavedTitle:'♡ Nothing saved yet', emptySavedBody:'Tap a thumbnail you like and press ♡ Save on its detail screen.',
+      emptyFilterTitle:'No posts match these filters', emptyFilterBody:'Try changing the filters.',
+      noCaptionCard:'(No caption)', noCaptionSheet:'(This post has no caption)',
+      statPlays:'Plays', statLikes:'Likes', statComments:'Comments', statShares:'Shares', statSaves:'Saves', statReposts:'Reposts',
+      kindCarousel:function(n){ return n == 1 ? '1 photo' : n + ' photos'; }, kindPhoto:'1 photo', kindText:'Text', kindReel:'Reels', kindVideo:'Video', kindPost:'Post',
+      kindCarouselShort:function(n){ return n == 1 ? '1 photo' : n + ' photos'; }, kindPhotoShort:'1 photo', kindTextShort:'Text', kindReelShort:'Reels', kindVideoShort:'Video',
+      countFmt:function(a,b){ return a + ' / ' + b + ' posts'; },
+      slideBadgeVideo:'▶ Video', slideDotAria:function(i){ return 'Slide ' + (i + 1); },
+      dow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+      weiboNote:'※ This is the publicly visible beginning of the original post from a logged-out view. Sign in to Weibo to see the full text.'
+    },
+    zh: {
+      htmlLang:'zh-CN', locale:'zh-CN',
+      docTitle:'Copter SNS 档案',
+      h1:'🚁 Copter SNS 档案',
+      siteSub:'COPTER NUNTAPONG · SNS ARCHIVE',
+      langAria:'语言',
+      profileAria:'Copter 简介',
+      avatarAlt:'Copter 头像照片',
+      nameHtml:'Copter<small>คอปเตอร์</small>',
+      kicker:'泰国演员 · Tailai Entertainment',
+      pName:'本名', pNameV:'Nuntapong Wongsakulyong <span>(นันทพงศ์ วงศ์สกุลยง)</span>',
+      pBirth:'出生', pBirthV:'1999.09.11 <span>（27 岁 · 泰国）</span>',
+      pBody:'身高', pBodyV:'187cm',
+      pEdu:'学历', pEduV:'泰国艺术大学考古学院人类学专业',
+      pWorks:'出演作品', pWorksV:'Fool in Love <span>（2026·Yok）</span> · La Pluie <span>（2023·Lomfon）</span> · Oops! Bros! <span>（综艺）</span>',
+      accountsAria:'官方账号链接',
+      filterAria:'筛选', platformAria:'平台',
+      tabAll:'全部', tabSaved:'♡ 已收藏',
+      typeAria:'内容类型', typeAll:'全部', typePhoto:'照片', typeVideo:'视频·Reels',
+      sortAria:'排序', sortNew:'最新', sortOld:'最早',
+      monthAria:'选择月份', monthAll:'全部月份', monthFmt:function(y,m){ return y + '年' + m + '月'; },
+      gridAria:'缩略图网格',
+      headPrompt:'🔄 最新更新',
+      footPrompt:'🔄 请求更新',
+      closeAria:'关闭', sheetHeading:'帖子详情',
+      carouselAria:'帖子图片幻灯片', prevAria:'上一张', nextAria:'下一张', dotsAria:'选择幻灯片',
+      origCaption:'原文文案', copy:'📋 复制', copied:'✅ 已复制！', copiedFallback:'已全选 · 复制',
+      openPost:'查看原帖 ↗', openProfile:'在主页查看 ↗',
+      save:'♡ 收藏', saved:'♥ 已收藏',
+      emptySavedTitle:'♡ 收藏夹还是空的', emptySavedBody:'点开喜欢的缩略图，在详情页点 ♡ 收藏 试试吧！',
+      emptyFilterTitle:'没有符合条件的帖子', emptyFilterBody:'换个筛选条件试试吧。',
+      noCaptionCard:'(无文案)', noCaptionSheet:'（该帖子没有文案）',
+      statPlays:'播放', statLikes:'点赞', statComments:'评论', statShares:'分享', statSaves:'收藏', statReposts:'转发',
+      kindCarousel:function(n){ return n + ' 张照片'; }, kindPhoto:'1 张照片', kindText:'文字', kindReel:'Reels', kindVideo:'视频', kindPost:'帖子',
+      kindCarouselShort:function(n){ return n + ' 张'; }, kindPhotoShort:'1 张', kindTextShort:'文字', kindReelShort:'Reels', kindVideoShort:'视频',
+      countFmt:function(a,b){ return a + ' / ' + b + ' 条'; },
+      slideBadgeVideo:'▶ 视频', slideDotAria:function(i){ return '第 ' + (i + 1) + ' 张'; },
+      dow:['周日','周一','周二','周三','周四','周五','周六'],
+      weiboNote:'※ 这是未登录状态下公开的原文开头部分，查看全文需要登录微博。'
+    }
+  };
+  const URLNOTE_I18N = {
+    '2024년 이전 게시물 · 커버 이미지만 수집(내부 슬라이드 미수집)': {en:'Post from before 2024 · cover image only (inner slides not collected)', zh:'2024 年以前的帖子 · 仅收集了封面图（未收集内部幻灯片）'},
+    '레드노트 로그인 세션에서 확인한 개별 노트 링크 (xsec_token 포함 · 2026-12-30 기준)': {en:'Individual note link checked in a logged-in RedNote session (includes xsec_token · as of 2026-12-30)', zh:'在小红书登录会话中确认的单篇笔记链接（含 xsec_token · 截至 2026-12-30）'}
+  };
+  let lang = 'ko';
+  try { const savedLang = localStorage.getItem(LANG_KEY); if(savedLang && LANGS.indexOf(savedLang) >= 0) lang = savedLang; } catch(e){}
+  const L = () => I18N[lang];
+  function trUrlNote(s){ const m = URLNOTE_I18N[s]; return (m && m[lang]) || s; }
 
   const PLAT_NAME = {instagram:'Instagram', tiktok:'TikTok', weibo:'Weibo', rednote:'RedNote'};
   const PLAT_SHORT = {instagram:'IG', tiktok:'TT', weibo:'WB', rednote:'RN'};
@@ -566,34 +722,35 @@ h1{
 
   // ── helpers ──
   const $ = id => document.getElementById(id);
-  const fmt = n => (n === null || n === undefined) ? null : Number(n).toLocaleString('ko-KR');
-  const DOW = ['일','월','화','수','목','금','토'];
+  const fmt = n => (n === null || n === undefined) ? null : Number(n).toLocaleString(L().locale);
   function prettyDate(iso){
     const d = new Date(iso);
     const p = n => String(n).padStart(2,'0');
     // format in KST explicitly from the ISO string parts
     const y = iso.slice(0,4), mo = iso.slice(5,7), da = iso.slice(8,10), hm = iso.slice(11,16);
     const utc = new Date(Date.UTC(+y, +mo-1, +da));
-    const dow = DOW[utc.getUTCDay()];
+    const dow = L().dow[utc.getUTCDay()];
     return y + '.' + mo + '.' + da + ' (' + dow + ') ' + hm;
   }
   function typeLabel(it){
-    if(it.type === 'carousel') return '사진 ' + (it.mediaCount || '?') + '장';
-    if(it.type === 'photo') return '사진 1장';
-    if(it.type === 'text') return '텍스트';
-    if(it.type === 'reel') return '릴스';
+    const t = L();
+    if(it.type === 'carousel') return t.kindCarousel(it.mediaCount || '?');
+    if(it.type === 'photo') return t.kindPhoto;
+    if(it.type === 'text') return t.kindText;
+    if(it.type === 'reel') return t.kindReel;
     if(it.type === 'video'){
-      if(it.duration) { const m = Math.floor(it.duration/60), s = String(it.duration%60).padStart(2,'0'); return '영상 ' + m + ':' + s; }
-      return '영상';
+      if(it.duration) { const m = Math.floor(it.duration/60), s = String(it.duration%60).padStart(2,'0'); return t.kindVideo + ' ' + m + ':' + s; }
+      return t.kindVideo;
     }
-    return '게시물';
+    return t.kindPost;
   }
   function typeShort(it){
-    if(it.type === 'carousel') return (it.mediaCount || '') + '장';
-    if(it.type === 'photo') return '1장';
-    if(it.type === 'text') return '글';
-    if(it.type === 'reel') return '릴스';
-    return it.duration ? '0:' + String(it.duration%60).padStart(2,'0') : '영상';
+    const t = L();
+    if(it.type === 'carousel') return t.kindCarouselShort(it.mediaCount || '');
+    if(it.type === 'photo') return t.kindPhotoShort;
+    if(it.type === 'text') return t.kindTextShort;
+    if(it.type === 'reel') return t.kindReelShort;
+    return it.duration ? '0:' + String(it.duration%60).padStart(2,'0') : t.kindVideoShort;
   }
   function typeBucket(it){ return (it.type === 'reel' || it.type === 'video') ? 'video' : 'photo'; }
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -602,13 +759,18 @@ h1{
 
   // ── platform tabs ──
   const PLAT_TABS = [
-    {key:'all', label:'전체'},
-    {key:'instagram', label:'Instagram'},
-    {key:'tiktok', label:'TikTok'},
-    {key:'weibo', label:'Weibo'},
-    {key:'rednote', label:'RedNote'},
-    {key:'saved', label:'♡ 저장함'}
+    {key:'all'},
+    {key:'instagram'},
+    {key:'tiktok'},
+    {key:'weibo'},
+    {key:'rednote'},
+    {key:'saved'}
   ];
+  function tabLabel(key){
+    if(key === 'all') return L().tabAll;
+    if(key === 'saved') return L().tabSaved;
+    return PLAT_NAME[key];
+  }
   function renderTabs(){
     const box = $('platTabs'); box.innerHTML = '';
     PLAT_TABS.forEach(t => {
@@ -620,24 +782,26 @@ h1{
       b.type = 'button'; b.className = 'tab'; b.setAttribute('role','tab');
       b.setAttribute('aria-selected', state.plat === t.key ? 'true' : 'false');
       b.dataset.plat = t.key;
-      b.innerHTML = esc(t.label) + ' <span class="n">' + count + '</span>';
+      b.innerHTML = esc(tabLabel(t.key)) + ' <span class="n">' + count + '</span>';
       b.addEventListener('click', () => { state.plat = t.key; renderTabs(); renderGrid(); });
       box.appendChild(b);
     });
   }
 
   // ── month select ──
-  (function(){
+  function renderMonths(){
     const sel = $('monthSel');
     const months = [...new Set(ITEMS.map(x => x.date.slice(0,7)))].sort().reverse();
-    let html = '<option value="all">모든 달</option>';
+    let html = '<option value="all">' + esc(L().monthAll) + '</option>';
     months.forEach(m => {
       const [y, mo] = m.split('-');
-      html += '<option value="' + m + '">' + y + '년 ' + (+mo) + '월</option>';
+      html += '<option value="' + m + '">' + esc(L().monthFmt(y, +mo)) + '</option>';
     });
     sel.innerHTML = html;
-    sel.addEventListener('change', () => { state.month = sel.value; renderGrid(); });
-  })();
+    if(state.month !== 'all' && months.indexOf(state.month) < 0) state.month = 'all';
+    sel.value = state.month;
+  }
+  $('monthSel').addEventListener('change', () => { state.month = $('monthSel').value; renderGrid(); });
 
   // ── type + sort segmented buttons ──
   $('typeSeg').addEventListener('click', e => {
@@ -675,13 +839,14 @@ h1{
     const grid = $('grid');
     const arr = filtered();
     grid.innerHTML = '';
-    $('countLine').textContent = arr.length + ' / ' + ITEMS.length + '개';
+    $('countLine').textContent = L().countFmt(arr.length, ITEMS.length);
     if(!arr.length){
       const d = document.createElement('div');
       d.className = 'empty'; d.style.columnSpan = 'all';
+      const t = L();
       d.innerHTML = state.plat === 'saved'
-        ? '<b>♡ 저장함이 비어 있어요</b>마음에 드는 썸네일을 눌러 상세 화면에서 ♡ 저장을 눌러 보세요!'
-        : '<b>조건에 맞는 게시물이 없어요</b>필터를 바꿔 보세요.';
+        ? '<b>' + esc(t.emptySavedTitle) + '</b>' + esc(t.emptySavedBody)
+        : '<b>' + esc(t.emptyFilterTitle) + '</b>' + esc(t.emptyFilterBody);
       grid.appendChild(d);
       return;
     }
@@ -702,7 +867,7 @@ h1{
         '</div>' +
         '<div class="card-body">' +
           '<div class="card-meta"><span class="card-date">' + it.date.slice(5).replace('-', '.') + '</span></div>' +
-          '<div class="card-cap">' + esc((it.caption || '').trim() || '(캡션 없음)') + '</div>' +
+          '<div class="card-cap">' + esc((it.caption || '').trim() || L().noCaptionCard) + '</div>' +
         '</div>';
       el.addEventListener('click', () => openSheet(it.id));
       el.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openSheet(it.id); } });
@@ -748,7 +913,7 @@ h1{
       if(types[i] === 'video'){
         const b = document.createElement('span');
         b.className = 'car-slide-badge';
-        b.textContent = '▶ 영상';
+        b.textContent = L().slideBadgeVideo;
         cell.appendChild(b);
       }
       track.appendChild(cell);
@@ -757,7 +922,7 @@ h1{
     slides.forEach((_, i) => {
       const d = document.createElement('button');
       d.type = 'button'; d.className = 'car-dot';
-      d.setAttribute('aria-label', (i + 1) + '번째 슬라이드');
+      d.setAttribute('aria-label', L().slideDotAria(i));
       d.addEventListener('click', () => goTo(i));
       dotsEl.appendChild(d);
     });
@@ -793,23 +958,23 @@ h1{
   }
 
   function statCells(it){
-    const out = [];
+    const out = [], t = L();
     if(it.platform === 'tiktok'){
-      if(it.plays != null) out.push(['재생', fmt(it.plays)]);
-      if(it.likes != null) out.push(['좋아요', fmt(it.likes)]);
-      if(it.comments != null) out.push(['댓글', fmt(it.comments)]);
-      if(it.shares != null) out.push(['공유', fmt(it.shares)]);
-      if(it.saves != null) out.push(['저장', fmt(it.saves)]);
+      if(it.plays != null) out.push([t.statPlays, fmt(it.plays)]);
+      if(it.likes != null) out.push([t.statLikes, fmt(it.likes)]);
+      if(it.comments != null) out.push([t.statComments, fmt(it.comments)]);
+      if(it.shares != null) out.push([t.statShares, fmt(it.shares)]);
+      if(it.saves != null) out.push([t.statSaves, fmt(it.saves)]);
     } else if(it.platform === 'rednote'){
       const raw = it.statsRaw || {};
-      if(it.likedCount || it.likes != null) out.push(['좋아요', it.likedCount || fmt(it.likes)]);
-      if(it.comments != null) out.push(['댓글', raw.comments || fmt(it.comments)]);
-      if(it.saves != null) out.push(['저장', raw.saves || fmt(it.saves)]);
-      if(it.shares != null) out.push(['공유', raw.shares || fmt(it.shares)]);
+      if(it.likedCount || it.likes != null) out.push([t.statLikes, it.likedCount || fmt(it.likes)]);
+      if(it.comments != null) out.push([t.statComments, raw.comments || fmt(it.comments)]);
+      if(it.saves != null) out.push([t.statSaves, raw.saves || fmt(it.saves)]);
+      if(it.shares != null) out.push([t.statShares, raw.shares || fmt(it.shares)]);
     } else {
-      if(it.likes != null) out.push(['좋아요', fmt(it.likes)]);
-      if(it.comments != null) out.push(['댓글', fmt(it.comments)]);
-      if(it.shares != null) out.push([it.platform === 'weibo' ? '재게시' : '공유', fmt(it.shares)]);
+      if(it.likes != null) out.push([t.statLikes, fmt(it.likes)]);
+      if(it.comments != null) out.push([t.statComments, fmt(it.comments)]);
+      if(it.shares != null) out.push([it.platform === 'weibo' ? t.statReposts : t.statShares, fmt(it.shares)]);
     }
     return out;
   }
@@ -843,12 +1008,12 @@ h1{
 
     const cap = $('sheetCap');
     const caption = (it.caption || '').trim();
-    cap.textContent = caption || '(캡션이 없는 게시물입니다)';
+    cap.textContent = caption || L().noCaptionSheet;
     cap.classList.toggle('empty-cap', !caption);
 
     const notes = [];
-    if(it.platform === 'weibo' && it.truncated) notes.push('※ 비로그인 상태에서 공개된 원문 앞부분입니다. 더 보기는 웨이보 로그인이 필요해요.');
-    if(it.urlNote) notes.push('※ ' + it.urlNote);
+    if(it.platform === 'weibo' && it.truncated) notes.push(L().weiboNote);
+    if(it.urlNote) notes.push('※ ' + trUrlNote(it.urlNote));
     $('sheetNote').textContent = notes.join(' ');
     $('sheetNote').style.display = notes.length ? 'block' : 'none';
 
@@ -859,7 +1024,7 @@ h1{
     const copyBtn = $('sheetCopy');
     copyBtn.style.display = caption ? 'inline-flex' : 'none';
     copyBtn.classList.remove('done');
-    copyBtn.textContent = '📋 복사';
+    copyBtn.textContent = L().copy;
     copyBtn.onclick = () => {
       const markDone = (msg) => {
         copyBtn.classList.add('done');
@@ -867,7 +1032,7 @@ h1{
         clearTimeout(copyBtn._t);
         copyBtn._t = setTimeout(() => {
           copyBtn.classList.remove('done');
-          copyBtn.textContent = '📋 복사';
+          copyBtn.textContent = L().copy;
         }, 2000);
       };
       try {
@@ -877,18 +1042,18 @@ h1{
         sel.removeAllRanges();
         sel.addRange(range);
         if(document.execCommand && document.execCommand('copy')){
-          markDone('✅ 복사됨!');
+          markDone(L().copied);
           return;
         }
       } catch(e){}
-      markDone('전체선택됨 · 복사');
+      markDone(L().copiedFallback);
     };
 
     const save = $('sheetSave');
     const syncSave = () => {
       const on = isFav(it.id);
       save.setAttribute('aria-pressed', on ? 'true' : 'false');
-      save.textContent = on ? '♥ 저장됨' : '♡ 저장';
+      save.textContent = on ? L().saved : L().save;
     };
     syncSave();
     save.onclick = () => {
@@ -927,9 +1092,34 @@ h1{
     else if(car.n > 1 && e.key === 'ArrowRight'){ e.preventDefault(); goTo(car.idx + 1); }
   });
 
+  // ── language switch (KO · EN · 中文) ──
+  function applyLang(){
+    const t = L();
+    document.documentElement.lang = t.htmlLang;
+    document.title = t.docTitle;
+    document.querySelectorAll('[data-i18n]').forEach(el => { const v = t[el.dataset.i18n]; if(v != null) el.textContent = v; });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => { const v = t[el.dataset.i18nHtml]; if(v != null) el.innerHTML = v; });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => { const v = t[el.dataset.i18nAria]; if(v != null) el.setAttribute('aria-label', v); });
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => { const v = t[el.dataset.i18nAlt]; if(v != null) el.setAttribute('alt', v); });
+    document.querySelectorAll('.btn-open').forEach(el => { el.textContent = el.dataset.openKind === 'profile' ? t.openProfile : t.openPost; });
+    document.querySelectorAll('#langSwitch button[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'));
+    renderMonths();
+    renderTabs();
+    renderGrid();
+  }
+  function setLang(l){
+    if(LANGS.indexOf(l) < 0) l = 'ko';
+    lang = l;
+    try { localStorage.setItem(LANG_KEY, l); } catch(e){}
+    applyLang();
+  }
+  $('langSwitch').addEventListener('click', e => {
+    const b = e.target.closest('button[data-lang]'); if(!b) return;
+    if(b.dataset.lang !== lang) setLang(b.dataset.lang);
+  });
+
   // ── init ──
-  renderTabs();
-  renderGrid();
+  applyLang();
 })();
 </script>
 </body>
